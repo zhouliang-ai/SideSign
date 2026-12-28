@@ -16,8 +16,8 @@ public enum Constants {
         public static let headerVersion  = "1.0.1"
         public static let authApp        = "com.apple.gs.xcode.auth"
         public static let userAgent      = "akd/1.0 CFNetwork/3896.200.61 Darwin/27.2.0"
-        public static let clientBundleID = "com.SideStore.SideStore"
-        public static let clientAppName  = "SideStore"
+        public static let clientBundleID = "com.apple.dt.Xcode"
+        public static let clientAppName  = "Xcode"
     }
 
     // https://idmsa.apple.com/appleauth/auth/devices
@@ -128,7 +128,7 @@ public enum Constants {
     }
 
     public enum Anisette {
-        public static let defaultClientInfo     = "<MacBookPro17,1> <Mac OS X;26.2.2;25C56> <com.apple.AuthKit/1 (com.apple.akd/1.0)>"
+        public static let defaultClientInfo     = "<MacBookPro17,1> <Mac OS X;27.2.1;26B131> <com.apple.AuthKit/1 (com.apple.akd/1.0)>"
         public static let defaultUserAgent      = "akd/1.0 CFNetwork/3896.200.61 Darwin/27.2.0"
 
         public enum URLs {

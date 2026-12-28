@@ -56,7 +56,7 @@ public struct RemoteAnisetteDataProvider: AnisetteDataProvider, Sendable {
         identifier: [UInt8],
         adiPb: [UInt8]
     ) async throws -> AnisetteDataResponse {
-        let cleanIdentifier = identifier.map { String(format: "%02x", $0) }.joined()
+        let cleanIdentifier = Data(identifier).base64EncodedString()
         let baseURL = serverURL.absoluteString.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
 
         // 1. If adiPb is present, attempt v3 /v3/get_headers
@@ -124,7 +124,7 @@ public struct RemoteAnisetteDataProvider: AnisetteDataProvider, Sendable {
         let webSocketTask = URLSession.shared.webSocketTask(with: webSocketURL)
         webSocketTask.resume()
 
-        let cleanIdentifier = identifier.map { String(format: "%02x", $0) }.joined()
+        let cleanIdentifier = Data(identifier).base64EncodedString()
 
         do {
             while true {

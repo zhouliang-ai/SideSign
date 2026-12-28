@@ -29,22 +29,16 @@ public extension DeveloperPortal {
 
         let h = customHeaders
         let clientDictionary: [String: any Sendable] = [
-            "bootstrap": true,
-            "icscrec": true,
-            "pbe": false,
-            "prkgen": true,
-            "svct": customHeaders.grandSlam.service,
-            "loc": anisetteData.locale,
-            "X-Apple-Locale": anisetteData.locale,
-            "X-Apple-I-MD": anisetteData.oneTimePassword,
-            "X-Apple-I-MD-M": anisetteData.machineID,
+            "bootstrap": "true",
+            "icscrec": "true",
+            "pbe": "false",
+            "prkgen": "true",
+            "svct": "iCloud",
+            "loc": "en_US",
+            "capp": "Xcode",
             "X-Mme-Device-Id": anisetteData.deviceID,
-            "X-Apple-I-MD-LU": anisetteData.localUserID,
-            "X-Apple-I-MD-RINFO": anisetteData.routingInfo,
-            "X-Apple-I-SRL-NO": (anisetteData.serialNumber.isEmpty || anisetteData.serialNumber == "0") ? "C02XG2ABCDFR" : anisetteData.serialNumber,
-            "X-Apple-I-Client-Time": anisetteData.clientTime,
-            "X-Apple-I-TimeZone": anisetteData.timeZone,
-            "capp": h.grandSlam.clientAppName
+            "X-Apple-I-MD": anisetteData.oneTimePassword,
+            "X-Apple-I-MD-M": anisetteData.machineID
         ]
 
         guard let srpClient = SRPClient(),
@@ -321,17 +315,18 @@ public extension DeveloperPortal {
 
         var headers: [String: String] = [
             "Content-Type": "text/x-xml-plist",
-            "X-MMe-Client-Info": anisetteData.clientInfo,
-            "Accept": "*/*",
-            "User-Agent": h.grandSlam.userAgent,
+            "X-MMe-Client-Info": Constants.Anisette.defaultClientInfo,
+            "Accept": "text/x-xml-plist",
+            "User-Agent": Constants.GrandSlam.userAgent,
+            "X-Apple-App-Info": "com.apple.gs.xcode.auth",
+            "X-Xcode-Version": "27.0 (27A5218g)",
+            "X-Apple-I-SRL-NO": "C02000000000",
             "Connection": "close"
         ]
         if !h.grandSlam.clientBundleID.isEmpty {
             headers["X-Apple-I-Client-Bundle-Id"] = h.grandSlam.clientBundleID
         }
-        if !h.grandSlam.clientAppName.isEmpty {
-            headers["X-Apple-Client-App-Name"] = h.grandSlam.clientAppName
-        }
+        headers["X-Apple-Client-App-Name"] = "Xcode"
         headers.forEach { request.setValue($1, forHTTPHeaderField: $0) }
 
         if let allHeaders = request.allHTTPHeaderFields {
